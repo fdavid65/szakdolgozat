@@ -1,0 +1,19 @@
+services:
+  gateway:
+    build: .
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=ERROR
+      - API_KEY=${API_KEY}
+      - CI4_API_URL=${CI4_API_URL}
+      - CI4_CAMERA_API_BASE_URL=${CI4_CAMERA_API_BASE_URL}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --protocol http2 run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}

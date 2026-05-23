@@ -1,0 +1,24 @@
+{
+  "name": "factory_ci4",
+  "version": "1.0.0",
+  "description": "## What is CodeIgniter?",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fdavid65/exkluziv3d-production.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/fdavid65/exkluziv3d-production/issues"
+  },
+  "homepage": "https://github.com/fdavid65/exkluziv3d-production#readme"
+}

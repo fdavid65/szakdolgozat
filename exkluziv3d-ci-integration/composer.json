@@ -1,0 +1,31 @@
+{
+  "name": "exkluziv3d/ci-integration",
+  "description": "WooCommerce integration for Exkluziv3D manufacturing backend.",
+  "type": "wordpress-plugin",
+  "require-dev": {
+    "phpunit/phpunit": "^11.0",
+    "brain/monkey": "^2.6",
+    "mockery/mockery": "^1.6",
+    "yoast/phpunit-polyfills": "^3.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "Exkluziv3D\\CIIntegration\\": "src/"
+    },
+    "classmap": [
+      "includes/"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Exkluziv3D\\CIIntegration\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit",
+    "test:verbose": "phpunit --testdox",
+    "test:debug": "phpunit --debug",
+    "test:coverage": "phpunit --coverage-text",
+    "test:log": "phpunit --testdox --log-junit build/logs/junit.xml"
+  }
+}

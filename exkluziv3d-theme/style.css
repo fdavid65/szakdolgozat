@@ -1,0 +1,3355 @@
+/*
+Theme Name: Exkluzív3D
+Theme URI: https://exkluziv3d.hu/
+Author: Farkas Dávid Zsolt
+Description: Modern, Bootstrap 5 alapú WooCommerce sablon.
+Version: 2.0.0
+Text Domain: exkluziv3d-theme
+*/
+
+/* ==========================================================================
+   1. Alapváltozók és Tipográfia
+   ========================================================================== */
+:root {
+    --primary-color: #FF7A00;
+    --primary-hover: #FF8F26;
+    --dark-color: #343A40;
+    --light-color: #F8F9FA;
+    --text-color: #343A40;
+    --plyr-color-main: var(--primary-color);
+    /* Bootstrap felülírás változók */
+    --bs-primary: var(--primary-color);
+    --bs-primary-rgb: 255, 122, 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-color);
+    color: var(--text-color);
+    overflow-x: hidden; /* Vízszintes görgetés megakadályozása */
+}
+
+/* Erősebben sötétített háttér az OTP checkout modalhoz */
+.modal-backdrop.ex3d-otp-backdrop.show {
+    background-color: #000;
+    opacity: 0.8;
+}
+
+/* Woo jelszó erősség / hint igazítása a modern formhoz */
+.woocommerce-password-strength {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: block;
+    width: 100%;
+}
+
+.woocommerce-password-strength.bad {
+    background-color: #ffe2e0;
+    color: #b02a37;
+}
+
+.woocommerce-password-strength.good,
+.woocommerce-password-strength.strong {
+    background-color: #e5f8eb;
+    color: #146c43;
+}
+
+.woocommerce-password-hint {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* OTP üzenet doboz a checkout/login modálban */
+#ex3d-otp-message {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.85rem;
+}
+
+#ex3d-otp-message.text-success {
+    background-color: #e5f8eb;
+    color: #146c43;
+}
+
+#ex3d-otp-message.text-danger {
+    background-color: #ffe2e0;
+    color: #b02a37;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-weight: 600;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+/* ==========================================================================
+   2. Gombok (Bootstrap felülírások)
+   ========================================================================== */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+/* Kijelentkezés megerősítő modal – kisebb primary gomb padding csak itt */
+.ex3d-logout-modal .btn-primary {
+    padding: 8px 16px;
+}
+
+/* ==========================================================================
+   3. Fejléc és Navigáció
+   ========================================================================== */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--dark-color);
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.navbar-nav .nav-link.active, 
+.navbar-nav .nav-link:hover,
+.navbar-nav .current-menu-item > a {
+    color: var(--primary-color);
+}
+
+.navbar-icons a {
+    font-size: 1.2rem;
+    color: var(--dark-color);
+    transition: color 0.2s;
+}
+
+.navbar-icons a:hover {
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   Fiókom oldal – minimális tartalom magasság, hogy a footer ne csússzon fel
+   ========================================================================== */
+.woocommerce-account .woocommerce-MyAccount-content {
+    min-height: 45vh;
+}
+
+/* Dinamikus kosár számláló */
+.cart-contents-count {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+}
+
+/* ==========================================================================
+   4. Lábléc
+   ========================================================================== */
+.footer {
+    background-color: var(--dark-color);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer h5 {
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.footer a {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer a:hover {
+    color: var(--primary-color);
+}
+
+.footer .social-icons a {
+    margin-right: 1rem;
+}
+
+.footer .social-icons a:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Kosárba toast – exkluzív narancs háttér */
+.ex3d-addtocart-toast {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.ex3d-addtocart-toast .toast-body {
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Termék videó – galéria thumb + overlay
+   ========================================================================== */
+.ex3d-product-video-thumb {
+    position: relative;
+}
+
+.ex3d-product-video-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ex3d-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.55), rgba(0,0,0,0.15));
+    opacity: 0.85;
+}
+
+.ex3d-video-play {
+	width: 52px;
+	height: 52px;
+    background-color: #fff;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(0,0,0,0.15);
+}
+
+.ex3d-video-play i {
+    font-size: 1.7rem;
+}
+
+/* ==========================================================================
+   5. Kezdőlap Elemek (Hero, Features, Parallax)
+   ========================================================================== */
+/* Hero Carousel */
+.hero-carousel,
+.hero-carousel .carousel,
+.hero-carousel .carousel-inner,
+.hero-carousel .carousel-item {
+    height: 90vh;
+    min-height: 500px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.hero-carousel .carousel-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-carousel .carousel-item > picture {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+}
+
+.hero-carousel .carousel-item > picture img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hero-carousel .carousel-caption {
+    top: 50%;
+    transform: translateY(-50%);
+    bottom: auto;
+    text-align: left;
+    z-index: 2;
+    max-width: 760px;
+    pointer-events: none;
+}
+
+@media (min-width: 992px) {
+    .hero-carousel .carousel-caption {
+        left: 8%;
+        right: auto;
+        width: min(760px, 56vw);
+    }
+}
+
+.hero-carousel .carousel-caption .btn,
+.hero-carousel .carousel-caption a {
+    pointer-events: auto;
+}
+
+.hero-carousel .carousel-control-prev,
+.hero-carousel .carousel-control-next {
+    z-index: 4;
+    width: 12%;
+}
+
+.hero-carousel .carousel-indicators {
+    z-index: 4;
+}
+
+.hero-carousel .carousel-caption .hero-title,
+.hero-carousel .carousel-caption h1.hero-title,
+.hero-carousel .carousel-caption h2.hero-title,
+.hero-carousel .carousel-caption h3.hero-title {
+    font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 767.98px) {
+    .hero-carousel .carousel-caption {
+        left: 0;
+        right: 0;
+        top: 50%;
+        max-width: 100%;
+        padding-left: 2.25rem;
+        padding-right: 2.25rem;
+    }
+
+    .hero-carousel .carousel-caption .hero-title,
+    .hero-carousel .carousel-caption h1.hero-title,
+    .hero-carousel .carousel-caption h2.hero-title,
+    .hero-carousel .carousel-caption h3.hero-title {
+        font-size: clamp(1.95rem, 8.2vw, 2.55rem);
+        line-height: 1.12;
+        margin-bottom: 0.6rem;
+    }
+
+    .hero-carousel .carousel-caption p {
+        font-size: 1.06rem;
+        line-height: 1.35;
+        max-width: 30ch;
+        margin-bottom: 1rem;
+    }
+
+    .hero-carousel .carousel-control-prev,
+    .hero-carousel .carousel-control-next {
+        top: auto;
+        bottom: 150px;
+        height: 44px;
+        width: 44px;
+        opacity: 0.95;
+    }
+
+    .hero-carousel .carousel-control-prev {
+        left: 12px;
+    }
+
+    .hero-carousel .carousel-control-next {
+        right: 12px;
+    }
+
+    .hero-carousel .carousel-control-prev-icon,
+    .hero-carousel .carousel-control-next-icon {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+}
+
+/* Features Bar */
+.features-bar {
+    border-top: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.feature-item .icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.feature-item .icon-wrapper i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+/* Parallax Section */
+.parallax-section {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    color: white;
+}
+
+.parallax-section .overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.parallax-section .content {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   6. WooCommerce Kártyák (Grid javítás)
+   ========================================================================== */
+/* Shop es termekkategoria: Bootstrap torles biztositas (1/2/3 oszlop) */
+.post-type-archive-product #main-product-grid ul.products.row > li.product,
+.tax-product_cat #main-product-grid ul.products.row > li.product {
+    float: none;
+    margin: 0;
+    width: 100%;
+}
+
+@media (min-width: 576px) {
+    .post-type-archive-product #main-product-grid ul.products.row > li.product,
+    .tax-product_cat #main-product-grid ul.products.row > li.product {
+        width: 50%;
+    }
+}
+
+@media (min-width: 992px) {
+    .post-type-archive-product #main-product-grid ul.products.row > li.product,
+    .tax-product_cat #main-product-grid ul.products.row > li.product {
+        width: 33.333333%;
+    }
+}
+
+/* ==========================================================================
+   AJAX ÉLŐ KERESŐ MODAL
+   ========================================================================== */
+
+.search-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Sötét háttér */
+    z-index: 1060; /* A navbar (1030) fölött legyen */
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 15vh;
+    backdrop-filter: blur(5px); /* Modern elmosás effekt */
+}
+
+.close-search-modal {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 3rem;
+    color: #fff;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.close-search-modal:hover {
+    transform: scale(1.1);
+    color: var(--primary-color);
+}
+
+.search-modal-content {
+    width: 100%;
+    max-width: 700px;
+    position: relative;
+    padding: 0 15px;
+}
+
+.search-form-live {
+    display: flex;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.live-search-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    padding: 1rem 0;
+    font-weight: 300;
+}
+.live-search-field:focus {
+    outline: none;
+    border: none;
+}
+.live-search-field::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Eltünteti a böngésző X gombját */
+.live-search-field::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.search-submit-live {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    padding: 1rem;
+    cursor: pointer;
+}
+.search-submit-live:hover {
+    color: var(--primary-color);
+}
+
+.live-search-results {
+    background: #fff;
+    border-radius: 8px;
+    max-height: 60vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Egy találat stílusa (a PHP generálja ezeket az osztályokat) */
+.search-result-item {
+    transition: background-color 0.2s ease;
+}
+.search-result-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Töltés animáció */
+.search-loader {
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin: 2rem auto;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   BOLT OLDAL (Shop Sidebar & Grid)
+   ========================================================================== */
+
+/* --- Oldalsáv Widgetek --- */
+#shopSidebar .widget {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.05); /* Finom árnyék */
+    margin-bottom: 20px;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+#shopSidebar .widget-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #f1f3f5;
+    color: var(--dark-color);
+}
+
+/* Widget Listák */
+#shopSidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#shopSidebar ul li {
+    padding: 6px 0;
+    font-size: 0.95rem;
+    color: #555;
+    display: flex;
+    justify-content: space-between; /* Ha van számláló, szétdobja */
+    align-items: center;
+}
+
+#shopSidebar ul li a {
+    color: var(--dark-color);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+#shopSidebar ul li a:hover,
+#shopSidebar ul li.current-cat > a,
+#shopSidebar ul li.chosen > a {
+    color: var(--primary-color);
+    font-weight: 600;
+    transform: translateX(5px); /* Kis mozgás hoverre */
+}
+
+/* Árcsúszka Widget (WooCommerce alap) */
+.price_slider_wrapper .ui-slider {
+    background-color: #eee;
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+}
+.price_slider_wrapper .ui-slider-range {
+    background-color: var(--primary-color);
+}
+.price_slider_wrapper .ui-slider-handle {
+    background-color: #fff;
+    border: 2px solid var(--primary-color);
+    width: 16px;
+    height: 16px;
+    top: -5px;
+}
+
+/* --- Színválasztó widget: egyedi megjelenítés --- */
+
+
+/* Címkék (Tags) Widget - "Badge" stílus */
+.widget_product_tag_cloud a {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 0 4px 8px 0;
+    background-color: #f8f9fa;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: #666;
+    border: 1px solid #eee;
+}
+.widget_product_tag_cloud a:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+
+/* 3. Kép méretezés */
+.product-card .card-img-top {
+    width: 100%;
+    height: 250px; /* Fix magasság a képeknek, hogy egységes legyen */
+    object-fit: contain; /* Vagy 'cover', ha vágni akarod */
+    padding: 15px;
+    background-color: #fff;
+}
+
+/* 4. "Kosárba" gomb stílusának kikényszerítése */
+.product-card .button,
+.product-card .add_to_cart_button {
+    display: inline-block;
+    width: 100%; /* Teljes szélességű gomb */
+    background-color: var(--primary-color) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 10px 0 !important;
+    text-align: center;
+    font-weight: 600;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease, color 0.2s ease;
+}
+
+.product-card .button:hover {
+    background-color: var(--primary-hover) !important;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(255, 122, 0, 0.18);
+}
+
+.product-card .add_to_cart_button::after,
+.product-card .add_to_cart_button.loading::after,
+.product-card .add_to_cart_button.added::after {
+    display: none !important;
+    content: none !important;
+}
+
+.product-card .add_to_cart_button.loading {
+    pointer-events: none;
+    background-color: #ffb35c !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: none;
+    opacity: 0.72;
+    transform: none;
+}
+
+.product-card .added_to_cart.wc-forward {
+    display: inline-flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 9px 0;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 122, 0, 0.35);
+    background: rgba(255, 122, 0, 0.08);
+    color: #c95f00 !important;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    animation: ex3dCartLinkIn 0.38s ease-out;
+}
+
+.product-card .added_to_cart.wc-forward:hover,
+.product-card .added_to_cart.wc-forward:focus {
+    background: rgba(255, 122, 0, 0.14);
+    border-color: rgba(255, 122, 0, 0.58);
+    color: #a84f00 !important;
+    box-shadow: 0 8px 16px rgba(255, 122, 0, 0.12);
+    transform: translateY(-1px);
+}
+
+@keyframes ex3dCartLinkIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-results-products .product-card .search-options-btn {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 10px 0;
+    transition: all 0.25s ease;
+}
+
+.search-results-products .product-card .search-options-btn:hover,
+.search-results-products .product-card .search-options-btn:focus {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 10px 18px rgba(255, 122, 0, 0.18);
+    transform: translateY(-1px);
+}
+
+/* 5. Ár középre igazítása */
+.product-card .price {
+    display: block;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================================================================
+   HARDCODED SHOP SIDEBAR
+   ========================================================================== */
+
+/* Kategória lista */
+.shop-categories-list li a {
+    transition: all 0.2s ease-in-out;
+    display: block;
+    width: 100%;
+}
+
+.shop-categories-list li a:hover {
+    padding-left: 5px; /* Kis elcsúszás jobbra */
+    color: var(--primary-color) !important;
+}
+
+/* Kategória számláló (badge) */
+.shop-categories-list li .badge {
+    min-width: 24px;
+}
+
+/* Árcsúszka gombjának javítása */
+.price_slider_amount .button {
+    font-size: 0.8rem !important;
+    padding: 5px 10px !important;
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-radius: 4px !important;
+    float: right; /* Jobbra igazítjuk a Szűrés gombot */
+}
+
+.price_label {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+
+
+/* ==========================================================================
+   SINGLE PRODUCT PAGE (Termék Adatlap)
+   ========================================================================== */
+
+/* 1. Galéria */
+.woocommerce-product-gallery {
+    position: relative;
+}
+.woocommerce-product-gallery img {
+    border-radius: 8px;
+    width: 100%;
+    height: auto;
+}
+
+/* 2. Ár */
+.product-price ins {
+    text-decoration: none; /* Akciós árnál ne legyen aláhúzás */
+}
+.product-price del {
+    color: #6c757d;
+    font-size: 0.7em;
+    font-weight: normal;
+    margin-right: 10px;
+}
+
+/* 3. Mennyiségválasztó és Kosárba gomb (A legtrükkösebb rész!) */
+.single-product div.product form.cart {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Távolság a mező és a gomb között */
+    align-items: stretch; /* Egyforma magasak legyenek */
+}
+
+/* Mennyiségválasztó doboz */
+.single-product div.product form.cart .quantity {
+    float: none; /* Woo alap float törlése */
+    margin: 0;
+    display: flex;
+}
+
+/* Az input mező */
+.single-product div.product form.cart .quantity .qty {
+    width: 80px; /* Szélesebb input */
+    text-align: center;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    padding: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* A kosárba gomb */
+.single-product div.product form.cart .button {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 10px 40px !important;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    float: none !important; /* Woo alap float törlése */
+    width: auto !important; /* Ne legyen 100% széles mobilon se feltétlen, vagy de? */
+    transition: all 0.3s ease;
+}
+
+.single-product div.product form.cart .button:hover {
+    background-color: var(--primary-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Variációs termékek legördülői */
+.single-product div.product form.cart .variations {
+    width: 100%;
+    border: none;
+    margin-bottom: 1rem;
+}
+.single-product div.product form.cart .variations td {
+    display: block; /* Mobilon egymás alá */
+    padding: 0 0 10px 0;
+}
+.single-product div.product form.cart .variations label {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.single-product div.product form.cart .variations select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    background-color: #fff;
+}
+
+/* 4. Meta adatok */
+.product_meta > span {
+    display: block; /* Egymás alá */
+    margin-bottom: 5px;
+}
+.product_meta a {
+    color: var(--dark-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+.product_meta a:hover {
+    color: var(--primary-color);
+}
+
+/* 5. Fülek (Tabs) */
+.nav-tabs .nav-link {
+    color: var(--dark-color);
+    border: none;
+    border-bottom: 3px solid transparent;
+}
+.nav-tabs .nav-link:hover {
+    color: var(--primary-color);
+    border-color: transparent;
+}
+.nav-tabs .nav-link.active {
+    color: var(--primary-color);
+    background-color: transparent;
+    border-bottom-color: var(--primary-color);
+}
+.tab-content {
+    line-height: 1.8;
+}
+
+/* ==========================================================================
+   BLOG & SINGLE POST
+   ========================================================================== */
+
+/* Blog Lista Kártya */
+.post-thumbnail-link img {
+    transition: transform 0.3s ease;
+}
+.card:hover .post-thumbnail-link img {
+    transform: scale(1.05); /* Zoom effekt */
+}
+.card .post-title-link::after {
+    content: ''; 
+    position: absolute; 
+    top: 0; left: 0; right: 0; bottom: 0; /* Az egész kártya kattintható */
+}
+
+/* Egyedi Bejegyzés Fejléc */
+.single .entry-header {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.single .entry-meta {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+.meta-separator {
+    margin: 0 5px;
+    color: #dee2e6;
+}
+
+/* Tartalom */
+.entry-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #212529;
+}
+.entry-content p {
+    margin-bottom: 1.5rem;
+}
+.entry-content h2, 
+.entry-content h3 {
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+    font-weight: 700;
+}
+
+/* Oldalsáv Widgetek */
+.sidebar .widget {
+    border: 1px solid #f8f9fa; /* Nagyon halvány keret */
+}
+.sidebar .widget ul li:last-child {
+    border-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* --- Sidebar Finomhangolás --- */
+.sidebar .widget ul li:last-child {
+    border-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.hover-primary {
+    transition: color 0.2s ease;
+}
+.hover-primary:hover {
+    color: var(--primary-color) !important;
+}
+
+/* --- Minimalista Kapcsolat Űrlap --- */
+.form-control.bg-light {
+    background-color: #f8f9fa !important; /* Nagyon halvány szürke */
+}
+
+.form-control:focus {
+    box-shadow: none; /* Kék keret eltüntetése */
+    background-color: #fff !important; /* Fókuszban legyen fehér */
+    border: 1px solid var(--primary-color) !important; /* Vékony keret színre */
+}
+
+.form-floating > label {
+    color: #999;
+}
+
+.card.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0,0,0,0.08) !important; /* Lágyabb, mély árnyék */
+}
+
+.btn-primary.rounded-pill {
+    transition: transform 0.2s;
+}
+.btn-primary.rounded-pill:hover {
+    transform: translateY(-3px); /* Kis emelkedés lebegésre */
+}
+
+/* ==========================================================================
+   KOSÁR OLDAL - VÉGLEGES DIZÁJN (cart.php & cart-totals.php)
+   ========================================================================== */
+
+/* Termék kártya */
+.cart-item-card {
+    border: none;
+    border-radius: 12px;
+}
+.cart-item-card .cart-item-image-link {
+    display: block;
+    width: 80px;
+    height: 80px;
+}
+.cart-item-card .cart-item-image-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.cart-item-card .remove {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.cart-item-card .remove:hover {
+    color: #a00 !important;
+}
+
+/* Mennyiségválasztó */
+.cart-item-card .quantity-wrapper .input-group,
+.cart-item-card .quantity .input-group {
+    flex-wrap: nowrap;
+}
+.cart-item-card .quantity .btn {
+    padding: .375rem .75rem;
+}
+.cart-item-card .quantity .input-text.qty {
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none !important;
+}
+
+/* Kupon és frissítés gombok */
+.cart-actions .coupon .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+.cart-actions button[name="update_cart"] {
+    transition: opacity 0.3s ease;
+}
+.cart-actions button[name="update_cart"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Kosár Összesítő Kártya (cart-totals.php) */
+.cart-collaterals .card {
+    border: none;
+    border-radius: 12px;
+}
+.cart-collaterals .list-group-item {
+    padding-left: 0;
+    padding-right: 0;
+    border-color: rgba(0,0,0,0.075);
+}
+.cart-collaterals .order-total {
+    border-color: rgba(0,0,0,0.125) !important;
+}
+
+/* Pénztár gomb */
+.cart-collaterals .wc-proceed-to-checkout a.checkout-button {
+    background-color: var(--primary-color) !important;
+    border-radius: 8px;
+    padding: 12px 20px !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Exkluziv3D cart totals redesign */
+.cart-collaterals .ex3d-cart-totals {
+    border: 1px solid #ececec;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(52, 58, 64, 0.08);
+    overflow: hidden;
+}
+
+.cart-collaterals .ex3d-cart-totals .card-body {
+    padding: 1.5rem;
+}
+
+.cart-collaterals .ex3d-cart-totals-title {
+    margin: 0 0 1rem 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.cart-collaterals .ex3d-cart-totals-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-collaterals .ex3d-cart-totals-row span {
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.cart-collaterals .ex3d-cart-totals-row strong {
+    color: var(--dark-color);
+    font-weight: 700;
+    text-align: right;
+}
+
+.cart-collaterals .ex3d-cart-totals-shipping {
+    margin-top: 0.2rem;
+}
+
+.cart-collaterals .ex3d-shipping-methods {
+    margin: 0 0 0.5rem;
+    padding: 0;
+}
+
+.cart-collaterals .ex3d-shipping-methods li {
+    margin: 0 0 0.35rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cart-collaterals .ex3d-shipping-methods input.shipping_method {
+    margin-top: 0.18rem;
+}
+
+.cart-collaterals .ex3d-shipping-methods label {
+    color: #4b5563;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.cart-collaterals .ex3d-cart-coupon-row span,
+.cart-collaterals .ex3d-cart-coupon-row strong {
+    color: #198754;
+}
+
+.cart-collaterals .ex3d-cart-grand-total {
+    border-top: 2px solid rgba(255, 122, 0, 0.25);
+    border-bottom: none;
+    margin-top: 0.3rem;
+    padding-top: 1rem;
+}
+
+.cart-collaterals .ex3d-cart-grand-total span,
+.cart-collaterals .ex3d-cart-grand-total strong {
+    color: var(--dark-color);
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+
+.cart-collaterals .ex3d-cart-grand-total strong .woocommerce-Price-amount {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.cart-collaterals .ex3d-cart-shipping-note,
+.cart-collaterals .ex3d-shipping-note {
+    margin: 0.8rem 0 1rem;
+    font-size: 0.88rem;
+    color: #6b7280;
+}
+
+.cart-collaterals .ex3d-proceed-wrap {
+    margin-top: 0.6rem;
+}
+
+.cart-collaterals .ex3d-proceed-wrap .checkout-button {
+    width: 100%;
+    border-radius: 12px !important;
+    min-height: 48px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 767px) {
+    .cart-collaterals .ex3d-cart-totals-row {
+        gap: 8px;
+    }
+
+    .cart-collaterals .ex3d-cart-totals-row span,
+    .cart-collaterals .ex3d-cart-totals-row strong {
+        font-size: 0.95rem;
+    }
+}
+
+/* B1ST cart structure adapted to Exkluziv3D theme colors */
+.woocommerce-cart .b1st-cart-shell {
+    max-width: 1120px;
+}
+
+.woocommerce-cart .b1st-cart-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.woocommerce-cart .b1st-cart-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.woocommerce-cart .b1st-cart-main {
+    display: grid;
+    gap: 20px;
+}
+
+.woocommerce-cart .b1st-cart-items {
+    display: grid;
+    gap: 20px;
+}
+
+.woocommerce-cart .b1st-cart-item,
+.woocommerce-cart .b1st-cart-actions,
+.woocommerce-cart .b1st-cart-totals,
+.woocommerce-cart .b1st-cart-empty {
+    border: 1px solid #e9ecef;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(52, 58, 64, 0.08);
+    background: #fff;
+}
+
+.woocommerce-cart .b1st-cart-thumb {
+    max-width: 120px;
+    margin: 0 auto;
+}
+
+.woocommerce-cart .b1st-cart-thumb img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.woocommerce-cart .b1st-cart-item-title,
+.woocommerce-cart .b1st-cart-item-title a,
+.woocommerce-cart .b1st-cart-totals-title {
+    color: var(--dark-color);
+    font-weight: 700;
+}
+
+.woocommerce-cart .b1st-cart-coupon-title {
+    margin-top: 0;
+}
+
+.woocommerce-cart .b1st-cart-price-label {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    color: #6c757d;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.woocommerce-cart .b1st-cart-price-value,
+.woocommerce-cart .b1st-cart-subtotal {
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.woocommerce-cart .b1st-cart-subtotal .woocommerce-Price-amount {
+    color: var(--primary-color);
+}
+
+.woocommerce-cart .b1st-cart-remove {
+    color: #dc3545;
+    text-decoration: none;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.woocommerce-cart .b1st-cart-remove:hover {
+    color: #b02a37;
+}
+
+.woocommerce-cart .b1st-coupon-submit,
+.woocommerce-cart .b1st-proceed-wrap .checkout-button,
+.woocommerce-cart .b1st-cart-shop-btn {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    min-height: 48px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.woocommerce-cart .b1st-coupon-submit {
+    padding: 0.7rem 1.25rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.woocommerce-cart .b1st-coupon-submit:hover,
+.woocommerce-cart .b1st-proceed-wrap .checkout-button:hover,
+.woocommerce-cart .b1st-cart-shop-btn:hover {
+    background: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}
+
+.woocommerce-cart .b1st-proceed-wrap .checkout-button {
+    width: 100%;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.woocommerce-cart .b1st-cart-totals-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed #dfe3e8;
+}
+
+.woocommerce-cart .b1st-cart-totals-row:last-of-type {
+    border-bottom: none;
+}
+
+.woocommerce-cart .b1st-cart-totals-row strong {
+    color: var(--dark-color);
+    text-align: right;
+}
+
+.woocommerce-cart .b1st-cart-grand-total {
+    margin-top: 6px;
+}
+
+.woocommerce-cart .b1st-cart-grand-total strong,
+.woocommerce-cart .b1st-cart-grand-total .woocommerce-Price-amount {
+    color: var(--primary-color);
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+#add_payment_method #payment ul.payment_methods, .woocommerce-cart #payment ul.payment_methods, .woocommerce-checkout #payment ul.payment_methods {
+    border-bottom: none !important;
+}
+
+.woocommerce-cart .b1st-cart-shipping-note,
+.woocommerce-cart .b1st-cart-empty-sub {
+    color: #6c757d;
+}
+
+.woocommerce-cart .b1st-cart-shipping-placeholder-row strong {
+    max-width: 270px;
+    font-size: 0.95rem;
+    color: #6c757d;
+}
+
+.woocommerce-cart .b1st-cart-empty-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(255, 122, 0, 0.12);
+    color: var(--primary-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 12px;
+}
+
+/* Empty cart CTA: align with checkout/product primary button design */
+.woocommerce .empty-cart-wrapper .return-to-shop .wc-backward,
+.woocommerce-page .empty-cart-wrapper .return-to-shop .wc-backward {
+    background: var(--primary-color) !important;
+    border: 1px solid var(--primary-color) !important;
+    color: #fff !important;
+    border-radius: 999px !important;
+    min-height: 48px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.woocommerce .empty-cart-wrapper .return-to-shop .wc-backward:hover,
+.woocommerce .empty-cart-wrapper .return-to-shop .wc-backward:focus,
+.woocommerce-page .empty-cart-wrapper .return-to-shop .wc-backward:hover,
+.woocommerce-page .empty-cart-wrapper .return-to-shop .wc-backward:focus {
+    background: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* single-column layout: no grid override for desktop */
+
+/* Szállítási mód választó (ha megjelenik) */
+.shipping-calculator-form {
+    margin: 0;
+}
+
+/* ==========================================================================
+   KOSÁR OLDAL JAVÍTÁS (FIX)
+   ========================================================================== */
+
+/* 1. Mennyiségválasztó (Az a fura vonal eltüntetése és dobozosítása) */
+.woocommerce-cart .quantity-input-group {
+    display: inline-flex !important;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    height: 40px;
+    border: 1px solid #ced4da;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.woocommerce-cart .quantity-input-group .qty-minus,
+.woocommerce-cart .quantity-input-group .qty-plus {
+    width: 38px;
+    border: 0;
+    background: #f8f9fa;
+    color: #495057;
+    font-weight: 700;
+    line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.woocommerce-cart .quantity-input-group .qty-minus:hover,
+.woocommerce-cart .quantity-input-group .qty-plus:hover {
+    background: #eef1f4;
+    color: var(--dark-color);
+}
+
+.woocommerce-cart .quantity-input-group .quantity {
+    display: contents;
+}
+
+.woocommerce-cart .quantity-input-group .quantity .qty {
+    width: 56px !important;
+    height: 40px !important;
+    border-left: 1px solid #ced4da !important;
+    border-right: 1px solid #ced4da !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    border-radius: 0 !important;
+    text-align: center;
+    font-weight: 700;
+    background: #fff;
+    padding: 0;
+    margin: 0;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.woocommerce-cart .quantity-input-group .quantity .qty::-webkit-inner-spin-button,
+.woocommerce-cart .quantity-input-group .quantity .qty::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* 2. Jobb oldali összesítő (Egymásra csúszás javítása) */
+.cart_totals .list-group-item {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important; /* Ne tördelje, ha nem muszáj */
+    gap: 15px; /* Távolság a szöveg és az ár között */
+}
+
+.cart_totals .list-group-item > span:first-child {
+    white-space: nowrap; /* A "Részösszeg" ne törjön */
+}
+
+.cart_totals .list-group-item > span:last-child {
+    text-align: right;
+    white-space: nowrap; /* Az ár se törjön */
+    font-weight: 700;
+}
+
+/* Szállítási mód választó javítása */
+#shipping_method {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: right;
+}
+#shipping_method li {
+    margin-bottom: 5px;
+}
+
+/* Törlés gomb igazítása */
+.cart-item-card .remove {
+    display: inline-block;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.cart-item-card .remove:hover {
+    transform: scale(1.1);
+    color: #dc3545 !important;
+}
+
+.woocommerce-ordering-dropdown .dropdown-item.active {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/* --- Cím kártyák finomítása --- */
+.woocommerce-Address address {
+    font-style: normal; /* Dőlt betű kikapcsolása */
+    line-height: 1.8;
+}
+
+.woocommerce-Address .card {
+    transition: transform 0.2s ease;
+}
+
+.woocommerce-Address .card:hover {
+    transform: translateY(-3px);
+}
+
+/* Szerkesztés gomb hover állapota */
+.woocommerce-Address .edit:hover {
+    background-color: var(--primary-color) !important;
+    color: #fff !important;
+}
+
+/* ==========================================================================
+   GRID FIX: Üres hely eltüntetése a lista elejéről
+   ========================================================================== */
+
+.woocommerce ul.products::before,
+.woocommerce ul.products::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* ==========================================================================
+   MOBIL MENU FIX - JAVÍTOTT TÁVOLSÁGOKKAL
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    .navbar .container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        /* Opcionális: padding a széleken, ha nagyon rátapadna a kijelző szélére */
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* 1. Logó: Bal oldalon, minden helyet kitölt maga mellett */
+    .navbar-brand {
+        order: 1;
+        margin-right: auto; 
+    }
+
+    /* 2. Ikonok: Középen (a gomb előtt), nagyobb térközzel */
+    .navbar-icons {
+        order: 2;
+        /* Itt növeltük a távolságot 10px-ről 24px-re, hogy szellősebb legyen */
+        margin-right: 24px; 
+        display: flex;
+        align-items: center;
+    }
+
+    /* 3. Hamburger gomb: Jobb szélen */
+    .navbar-toggler {
+        order: 3;
+        /* Ha még mindig szűkösnek érzed, a gombnak is adhatsz bal margót */
+        margin-left: 0; 
+    }
+
+    /* 4. Lenyíló menü: Legalul, kis távolsággal a gombtól */
+    .navbar-collapse {
+        order: 4;
+        width: 100%;
+        margin-top: 20px; /* Hogy kinyitva ne tapadjon rá a gombsorra */
+    }
+}
+
+/* --- Blog CTA Box stílusok --- */
+.quiz-cta-box {
+    margin-top: 3rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.quiz-cta-box:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important;
+}
+
+/* Kiemelt ikonok a cikkben */
+.bi.text-primary {
+    transition: transform 0.3s ease;
+}
+
+/* Hover lift effekt a gombon */
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 122, 0, 0.3) !important;
+}
+
+/* ==========================================================================
+   AJÁNDÉKKERESŐ CSÚSZKA (RANGE) STÍLUS
+   ========================================================================== */
+
+/* 1. A kör színe (Chrome, Safari, Edge, Opera) */
+.form-range::-webkit-slider-thumb {
+    background-color: var(--dark-color) !important;
+}
+
+.form-range::-webkit-slider-thumb:active {
+    background-color: var(--primary-color) !important; /* Kattintáskor narancs lesz */
+}
+
+/* 2. A kör színe (Firefox) */
+.form-range::-moz-range-thumb {
+    background-color: var(--dark-color) !important;
+}
+
+.form-range::-moz-range-thumb:active {
+    background-color: var(--primary-color) !important;
+}
+
+/* 3. A fókusz keret (glória) eltüntetése/színezése */
+.form-range:focus {
+    box-shadow: none !important;
+}
+
+.form-range:focus::-webkit-slider-thumb {
+    box-shadow: 0 0 0 1px #fff, 0 0 0 0.25rem rgba(52, 58, 64, 0.25) !important; /* Sötét glória a kör körül */
+}
+
+.form-range:focus::-moz-range-thumb {
+    box-shadow: 0 0 0 1px #fff, 0 0 0 0.25rem rgba(52, 58, 64, 0.25) !important;
+}
+
+.woocommerce .cart-collaterals .cart_totals, .woocommerce-page .cart-collaterals .cart_totals {
+    float: none !important;
+    width: 100% !important;
+    clear: both !important;
+}
+
+/* --- Belépő oldal finomhangolás --- */
+#customer_login .card {
+    transition: transform 0.3s ease;
+}
+
+#customer_login .form-control {
+    border: 2px solid transparent !important;
+}
+
+#customer_login .form-control:focus {
+    background-color: #fff !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: none !important;
+}
+
+#customer_login .btn-primary {
+    letter-spacing: 1px;
+}
+
+#customer_login .card-body h2 i {
+    font-size: 1.5rem;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* --- Single Product Layout Fix --- */
+@media (min-width: 992px) {
+    .product-gallery-sticky {
+        position: sticky;
+        top: 100px;
+    }
+}
+
+/* Ár stílus */
+.single-product .price-box .amount {
+    color: var(--primary-color);
+    font-weight: 800;
+}
+
+/* Mennyiség és gomb egy sorba kényszerítése */
+.single-product form.cart {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+    align-items: center;
+}
+
+.single-product .quantity {
+    display: flex !important;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+    height: 50px;
+}
+
+.single-product .quantity .qty {
+    width: 60px;
+    border: none;
+    text-align: center;
+    font-weight: bold;
+}
+
+.single-product .single_add_to_cart_button {
+    height: 50px;
+    flex-grow: 1;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+}
+
+.single-product .product-disclaimer {
+    border: 1px solid rgba(255, 122, 0, 0.28);
+    background: #fff8f1;
+    color: #5f4a36;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    font-size: 0.93rem;
+    line-height: 1.45;
+}
+
+.single-product .product-disclaimer i {
+    color: var(--primary-color);
+}
+
+.single-product .ex3d-customizable-cta {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: linear-gradient(180deg, #fffaf4 0%, #ffffff 100%);
+    border: 1px solid rgba(255, 122, 0, 0.22);
+}
+
+.single-product .ex3d-customizable-cta-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    background: rgba(255, 122, 0, 0.12);
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.single-product .ex3d-customizable-cta-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.single-product .ex3d-customizable-cta-title {
+    margin: 0 0 8px;
+    font-size: 1.06rem;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.single-product .ex3d-customizable-cta-text {
+    margin: 0;
+    color: #5f6368;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.single-product .ex3d-customizable-cta-btn {
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0.55rem 0.9rem;
+}
+
+.single-product .ex3d-customizable-cta-btn.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: rgba(255, 122, 0, 0.5);
+    background-color: rgba(255, 122, 0, 0.06);
+}
+
+.single-product .ex3d-customizable-cta-btn.btn-outline-primary:hover,
+.single-product .ex3d-customizable-cta-btn.btn-outline-primary:focus,
+.single-product .ex3d-customizable-cta-btn.btn-outline-primary:focus-visible,
+.single-product .ex3d-customizable-cta-btn.btn-outline-primary:active,
+.single-product .ex3d-customizable-cta-btn.btn-outline-primary.active,
+.single-product .ex3d-customizable-cta-btn.btn-outline-primary:not(:disabled):not(.disabled):active {
+    color: #ffffff;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(255, 122, 0, 0.2);
+}
+
+.single-product .ex3d-customizable-cta-btn i {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+    .single-product .ex3d-customizable-cta {
+        gap: 10px;
+        padding: 0.95rem !important;
+    }
+
+    .single-product .ex3d-customizable-cta-title {
+        font-size: 1rem;
+    }
+
+    .single-product .ex3d-customizable-cta-text {
+        font-size: 0.92rem;
+    }
+}
+
+/* Tabs javítás */
+.nav-tabs .nav-link {
+    background: transparent;
+    color: #6c757d;
+    border-bottom: 3px solid transparent !important;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--primary-color) !important;
+    border-bottom-color: var(--primary-color) !important;
+    background: #fff !important;
+}
+
+/* --- Kapcsolódó termékek rács --- */
+.related-products-wrapper .related > h2 {
+    margin-bottom: 1.75rem;
+    line-height: 1.2;
+}
+
+.related-products-wrapper .related ul.products.row {
+    margin-top: 0;
+}
+
+.related-products-wrapper .products.row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    margin-right: -15px !important;
+    margin-left: -15px !important;
+}
+
+/* Kényszerítjük a 4 oszlopot asztali gépen */
+.related-products-wrapper .products.row li.product {
+    flex: 0 0 25% !important;
+    max-width: 25% !important;
+    padding: 0 15px !important;
+    width: auto !important;
+    float: none !important;
+    display: block !important;
+}
+
+/* Mobilon 2 oszlop legyen */
+@media (max-width: 991px) {
+    .related-products-wrapper .products.row li.product {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+    }
+}
+
+/* Mobilon, nagyon pici kijelzőn 1 oszlop */
+@media (max-width: 575px) {
+    .related-products-wrapper .products.row li.product {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* Morzsamenü igazítása */
+.breadcrumb-nav {
+    display: block;
+    width: 100%;
+    text-align: left;
+}
+
+.woocommerce div.product form.cart {
+    margin-bottom: 0;
+}
+
+.woocommerce:where(body:not(.woocommerce-uses-block-theme)) div.product .stock {
+    color: var(--dark-color);
+}
+
+.woocommerce div.product p.stock {
+    font-size: 1rem;
+}
+
+.cursor-pointer { cursor: pointer; }
+.border-dashed { border-style: dashed !important; }
+#ex3d-dropzone {
+    transition: all 0.3s ease;
+    min-height: 150px;
+    border-color: #dee2e6 !important;
+}
+#ex3d-dropzone:hover {
+    border-color: var(--primary-color) !important;
+    background-color: #f8f9fa !important;
+}
+
+/* Feltöltő elrendezés fix */
+.ex3d-upload-wrapper {
+    flex: 0 0 100% !important; /* Teljes szélesség kényszerítése a flexboxban */
+    width: 100% !important;
+}
+
+/* Kliensoldali előnézet stílusa */
+#ex3d-previews img {
+    display: block;
+}
+
+.btn-remove {
+    z-index: 10;
+    font-weight: bold;
+}
+
+#ex3d-dropzone {
+    border-style: dashed !important;
+    border-width: 2px !important;
+    transition: all 0.2s ease;
+}
+
+#ex3d-dropzone:hover {
+    border-color: var(--primary-color) !important;
+    background-color: #fff !important;
+}
+
+/* --- Mennyiségválasztó Fix --- */
+.quantity-input-group {
+    display: flex !important;
+    flex-wrap: nowrap !important; /* Tiltjuk az új sorba törést */
+    height: 50px;
+}
+
+.quantity-input-group .btn {
+    width: 45px;
+    z-index: 5;
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+    color: #333;
+    font-weight: bold;
+}
+
+.quantity-input-group .qty {
+    flex: 1; /* Kitölti a maradék helyet */
+    min-width: 50px;
+    border-radius: 0 !important;
+    border-top: 1px solid #dee2e6 !important;
+    border-bottom: 1px solid #dee2e6 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    margin: 0 !important;
+    height: 50px !important;
+    font-size: 1.1rem;
+}
+
+/* WooCommerce gyári .quantity div elnyomása */
+.single-product .quantity {
+    display: contents !important; /* Megszüntetjük a wrapper blokk jellegét */
+}
+
+/* Chrome/Safari nyilak eltüntetése */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+input[type=number] { -moz-appearance: textfield; }
+
+/* --- Kosár Végleges Elrendezés Fix --- */
+.cart-item-card .row.g-0 {
+    display: flex !important;
+}
+
+/* Adatok (Név, Életkor stb.) listájának javítása */
+.cart-custom-data dl.variation {
+    margin: 5px 0 0 0 !important;
+    padding: 0 !important;
+    display: block !important;
+}
+.cart-custom-data dl.variation dt {
+    float: left;
+    margin-right: 5px;
+    font-weight: 700;
+}
+.cart-custom-data dl.variation dd {
+    margin-bottom: 3px;
+}
+.cart-custom-data dl.variation::after {
+    content: ""; display: table; clear: both;
+}
+
+/* Mennyiségválasztó doboz */
+.quantity-input-group {
+    background: #fff;
+    border: 1px solid #dee2e6 !important;
+}
+
+.quantity-input-group .qty {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.quantity-input-group .btn {
+    width: 40px !important;
+    background: #f8f9fa !important;
+    border: none !important;
+}
+
+/* Kép Proxy Preview a kosárban (ha még nem lenne jó) */
+.cart-item-card img {
+    max-width: 60px;
+    max-height: 60px;
+    border-radius: 6px;
+}
+
+/* Törlés gomb stílus */
+.cart-remove-btn {
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+.cart-remove-btn:hover {
+    transform: scale(1.2);
+}
+
+
+/* --- Multi-step Checkout Design --- */
+.checkout-steps-nav {
+    max-width: 800px;
+    margin: 0 auto;
+    z-index: 5;
+}
+.step-item {
+    text-align: center;
+    z-index: 10;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.step-item:hover { transform: translateY(-2px); }
+.step-item:focus-visible {
+    outline: 2px solid rgba(255, 122, 0, 0.35);
+    outline-offset: 3px;
+}
+.step-number {
+    width: 40px; height: 40px;
+    background: #dee2e6;
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; margin: 0 auto 10px;
+}
+
+/* Single product cart row: quantity + add to cart */
+.single-product form.cart .product-cart-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.single-product form.cart .quantity-selector {
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f5f5f5;
+    border: 1px solid #e3e3e3;
+}
+
+.single-product form.cart .qty-minus,
+.single-product form.cart .qty-plus {
+    width: 40px;
+    height: 48px;
+    border: none;
+    background: #eee;
+    font-size: 18px;
+    cursor: pointer;
+    color: #343a40;
+    line-height: 1;
+}
+
+.single-product form.cart .qty-minus:hover,
+.single-product form.cart .qty-plus:hover {
+    background: #e5e5e5;
+}
+
+.single-product form.cart .qty-input,
+.single-product form.cart .quantity-selector .qty {
+    width: 60px;
+    height: 48px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    margin: 0;
+    box-shadow: none;
+    padding: 0;
+}
+
+.single-product form.cart .add-to-cart-button,
+.single-product form.cart .single_add_to_cart_button {
+    height: 48px;
+    padding: 0 28px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+
+@media (max-width: 576px) {
+    .single-product form.cart .product-cart-row {
+        align-items: stretch;
+    }
+
+    .single-product form.cart .single_add_to_cart_button,
+    .single-product form.cart .add-to-cart-button {
+        width: 100%;
+    }
+}
+.step-item.active .step-number,
+.step-item.completed .step-number {
+    background: var(--primary-color);
+    box-shadow: 0 4px 10px rgba(255, 122, 0, 0.3);
+}
+.progress-bar-bg {
+    position: absolute; top: 30px; left: 0; width: 100%; height: 2px;
+    background: #dee2e6; z-index: 1;
+}
+.step-label { font-size: 0.8rem; font-weight: 600; color: #adb5bd; }
+.step-item.active .step-label { color: var(--primary-color); }
+
+/* Form csiszolás */
+.checkout-step-panel .form-control-lg {
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+}
+
+/* Checkout input layout shift fix: keep 1px transparent border at rest */
+.woocommerce-checkout .checkout-step-panel .form-control.bg-light.border-0,
+.woocommerce-checkout .checkout-step-panel textarea.form-control.bg-light.border-0 {
+    border: 1px solid transparent !important;
+}
+
+.woocommerce-checkout .checkout-step-panel .form-control.bg-light.border-0:focus,
+.woocommerce-checkout .checkout-step-panel textarea.form-control.bg-light.border-0:focus {
+    border-color: var(--primary-color) !important;
+    background-color: #fff !important;
+}
+
+/* Billing form section layout */
+.woocommerce-checkout .billing-form-layout,
+.woocommerce-account .account-profile-wrapper .billing-form-layout {
+    display: grid;
+    gap: 1rem;
+}
+
+.woocommerce-checkout .billing-section,
+.woocommerce-account .account-profile-wrapper .billing-section {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, #ffffff 100%);
+    border: 1px solid #eceff3;
+    border-radius: 14px;
+    padding: 1rem;
+}
+
+.woocommerce-checkout .billing-section-title,
+.woocommerce-account .account-profile-wrapper .billing-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 0.9rem;
+    color: #2d3642;
+}
+
+.woocommerce-checkout .billing-section-title i,
+.woocommerce-account .account-profile-wrapper .billing-section-title i {
+    color: var(--primary-color);
+}
+
+.woocommerce-checkout .billing-section-note,
+.woocommerce-account .account-profile-wrapper .billing-section-note {
+    margin-top: 1rem;
+}
+
+.woocommerce-checkout .billing-section-account .form-check-input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+}
+
+/* OTP consent checkbox a checkout modálban - narancs téma */
+#ex3d-otp-consent.form-check-input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+    border-color: var(--primary-color);
+}
+
+#ex3d-otp-consent.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+#ex3d-otp-consent.form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 122, 0, 0.25);
+}
+
+.woocommerce-checkout .billing-section-account .form-check-label {
+    color: #4c5764;
+    font-weight: 500;
+}
+
+.woocommerce-checkout .billing-section-account .create-account {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed #e6eaf0;
+}
+
+.woocommerce-checkout .billing-section-account .form-row {
+    margin-bottom: 0.75rem;
+}
+
+.woocommerce-checkout .billing-section-account .form-row label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 0.35rem;
+}
+
+.woocommerce-checkout .billing-section-account .input-text {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    background-color: var(--bs-light);
+    box-shadow: none;
+}
+
+.woocommerce-checkout .billing-section-account .input-text:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+    outline: none;
+}
+
+@media (max-width: 767px) {
+    .woocommerce-checkout .billing-section {
+        padding: 0.9rem;
+    }
+}
+
+/* --- Select2 Modernizálás --- */
+.select2-container--default .select2-selection--single {
+    height: 55px !important; /* Nagyobb, kényelmesebb méret */
+    display: flex;
+    align-items: center;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 12px !important;
+    background-color: #fff !important;
+    padding-left: 10px;
+    transition: all 0.2s ease;
+}
+
+.select2-container--default .select2-selection--single:focus,
+.select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.1) !important;
+}
+
+/* A szöveg és a nyíl igazítása */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: var(--dark-color) !important;
+    font-weight: 500;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 55px !important;
+    right: 15px !important;
+}
+
+/* Lépéspanel biztonságos rejtés – CSS fallback (d-none mellé) */
+/* CSS zár – DevTools bypass ellen: step-locked class mindig elrejti a panelt */
+.checkout-step-panel.step-locked {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Disabled "Tovább" gomb – halvány, de brandhez illő stílus */
+#step-1 .next-step:disabled,
+#step-1 .next-step[disabled] {
+    background-color: #f5c89a !important;
+    border-color: transparent !important;
+    color: #fff !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+#step-2 .next-step:disabled,
+#step-2 .next-step[disabled] {
+    background-color: #f5c89a !important;
+    border-color: transparent !important;
+    color: #fff !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+/* Step buttons: keep icon on same line and unify look */
+#step-1 .next-step,
+#step-2 .next-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+#step-1 .next-step i,
+#step-2 .next-step i {
+    margin-left: 0 !important;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 767px) {
+    #step-1 .step1-actions .next-step {
+        width: 100%;
+    }
+}
+
+/* Lépésváltás belépési animáció */
+@keyframes ex3d-step-in {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.checkout-step-panel.step-entering {
+    animation: ex3d-step-in 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* Hibastátusz a Select2 átvevőhely választóhoz */
+.ex3d-field-error .ex3d-select2-container .select2-selection--single {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.2) !important;
+}
+
+#shipping-point-error {
+    font-size: 0.92rem;
+    border-radius: 10px !important;
+    border-left: 4px solid #fd7e14;
+}
+
+#billing-step-error {
+    font-size: 0.92rem;
+    border-radius: 10px !important;
+    border-left: 4px solid #fd7e14;
+}
+
+#terms-step-error {
+    font-size: 0.92rem;
+    border-radius: 10px !important;
+    border-left: 4px solid #fd7e14;
+}
+
+/* Terms checkbox - step 3 dizájnhoz igazítva */
+.woocommerce-terms-and-conditions-wrapper .validate-required {
+    margin-top: 10px;
+}
+
+.woocommerce-terms-and-conditions-wrapper label.woocommerce-form__label-for-checkbox {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+.woocommerce-terms-and-conditions-wrapper #terms {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 2px solid #adb5bd;
+    border-radius: 6px;
+    background: #fff;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.woocommerce-terms-and-conditions-wrapper #terms:hover {
+    border-color: var(--primary-color);
+}
+
+.woocommerce-terms-and-conditions-wrapper #terms:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.15);
+}
+
+.woocommerce-terms-and-conditions-wrapper #terms:checked {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.woocommerce-terms-and-conditions-wrapper #terms:checked::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 12px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Terms validáció: ne legyen WooCommerce piros keret/szöveg,
+   a hibát az inline alert div mutatja */
+.woocommerce-terms-and-conditions-wrapper .validate-required.woocommerce-invalid label,
+.woocommerce-terms-and-conditions-wrapper .validate-required.woocommerce-invalid label span,
+.woocommerce-terms-and-conditions-wrapper .validate-required.woocommerce-invalid label a {
+    color: var(--dark-color) !important;
+}
+
+.woocommerce-terms-and-conditions-wrapper .validate-required.woocommerce-invalid .required {
+    color: var(--primary-color) !important;
+}
+
+.woocommerce-terms-and-conditions-wrapper .validate-required.woocommerce-invalid #terms {
+    border-color: #adb5bd !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* A legördülő lista (dropdown) stílusa */
+.ex3d-select2-dropdown {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+    padding: 8px !important;
+    margin-top: 5px !important;
+}
+
+.select2-results__option {
+    padding: 12px 15px !important;
+    border-radius: 8px !important;
+    margin-bottom: 2px !important;
+    font-size: 0.95rem;
+}
+
+/* Kijelölt/Lebegő elem a listában */
+.select2-results__option--highlighted[aria-selected] {
+    background-color: #fff4eb !important;
+    color: var(--primary-color) !important;
+}
+
+.select2-results__option[aria-selected=true] {
+    background-color: var(--primary-color) !important;
+    color: #fff !important;
+}
+
+
+
+
+/* --- Modern Fizetési Kártyák --- */
+.wc_payment_method label.payment-card-label {
+    cursor: pointer;
+    border: 2px solid #f1f3f5 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Kijelölt állapot stílusa */
+.wc_payment_method input:checked + label.payment-card-label {
+    border-color: var(--primary-color) !important;
+    background-color: #fff4eb !important;
+    box-shadow: 0 8px 20px rgba(255, 122, 0, 0.1) !important;
+}
+
+/* Ikonok váltása (Üres kör -> Pipa) */
+.wc_payment_method input:checked + label .bi-circle { display: none !important; }
+.wc_payment_method input:checked + label .bi-check-circle-fill { display: block !important; }
+
+/* Barion és kártya ikonok méretezése */
+.wc_payment_method img {
+    max-height: 24px;
+    width: auto;
+    margin-left: 5px;
+    filter: grayscale(0.2);
+}
+.wc_payment_method input:checked + label img {
+    filter: grayscale(0);
+}
+
+/* Költség chip + leírás a fizetési kártyán */
+.payment-method-head {
+    row-gap: 6px;
+}
+
+.payment-method-cost {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.payment-method-cost.is-free {
+    background: #ecfdf3;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.payment-method-cost.is-fee {
+    background: #fff1e8;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+}
+
+/* A fizetési leírás szövegének finomítása */
+.payment-desc-short {
+    line-height: 1.45;
+    margin-top: 4px;
+    max-width: 92%;
+}
+
+@media (max-width: 768px) {
+    .payment-method-cost {
+        font-size: 0.74rem;
+    }
+
+    .payment-desc-short {
+        max-width: 100%;
+    }
+}
+
+/* Az eredeti gomb stílusa (Pénztár gomb) */
+#place_order {
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   EGYEDI WOOCOMMERCE LOADER (BLOCKUI) - TOTAL WIPEOUT
+   ========================================================================== */
+
+/* 1. Eltüntetjük a gyári pörgentyű minden formáját (képet és szöveget is) */
+.blockUI.blockMsg, 
+.blockUI.blockElement,
+.blockUI.blockOverlay::before {
+    display: none !important;
+    content: none !important; /* Ez öli meg a gyári GIF-et */
+    background: none !important;
+    opacity: 0 !important;
+}
+
+/* 2. A háttér réteg (overlay) beállítása */
+.blockUI.blockOverlay {
+    background-color: rgba(255, 255, 255, 0.35) !important;
+    opacity: 1 !important;
+    border: none !important;
+}
+
+/* 3. A mi saját, tiszta CSS-alapú loaderünk */
+.blockUI.blockOverlay::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Precízebb középre igazítás */
+    width: 45px;
+    height: 45px;
+    border: 4px solid rgba(255, 122, 0, 0.1); /* Halvány narancs gyűrű */
+    border-top: 4px solid var(--primary-color); /* Erős narancs forgó rész */
+    border-radius: 50%;
+    animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    z-index: 9999;
+}
+
+/* Tartalom elhomályosítása, amíg tart a művelet */
+.processing {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+/* Animáció definíció */
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+
+
+/* (Lásd alább: FIZETÉSI MÓDOK DIZÁJN - egyetlen autoritatív blokk) */
+
+/* ==========================================================================
+   FIZETÉSI MÓDOK DIZÁJN – AUTORITATÍV BLOKK
+   ========================================================================== */
+
+/* WooCommerce gyári lila/levendula háttér teljes kiütése */
+#payment,
+.woocommerce-checkout #payment,
+#add_payment_method #payment {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-radius: 0 !important;
+}
+
+#payment div.payment_box,
+.woocommerce-checkout #payment div.payment_box,
+#add_payment_method #payment div.payment_box {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+/* Lista reset */
+#payment ul.wc_payment_methods,
+#payment ul.payment_methods {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Kártyák: fehér alap, nincs lila */
+#payment ul.payment_methods li.payment_method,
+#payment ul.wc_payment_methods li.wc_payment_method {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    margin-bottom: 12px !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    list-style: none !important;
+    cursor: pointer;
+}
+
+/* Hover */
+#payment ul.payment_methods li.payment_method:hover {
+    border-color: var(--primary-color) !important;
+}
+
+/* Kijelölt állapot: narancssárga keret, halvány meleg háttér */
+#payment li.payment_method:has(input[type="radio"]:checked),
+#payment li.wc_payment_method:has(input[type="radio"]:checked) {
+    border-color: var(--primary-color) !important;
+    background-color: #fff7ed !important;
+    box-shadow: 0 4px 12px rgba(255, 122, 0, 0.10) !important;
+}
+
+/* Label stílus */
+#payment li.payment_method label,
+#payment li.wc_payment_method label {
+    font-weight: 700 !important;
+    color: var(--dark-color) !important;
+    font-size: 1rem !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 !important;
+}
+
+/* A gyári szürke/lila payment_box és háromszög teljes eltüntetése */
+.woocommerce-checkout #payment div.payment_box,
+#payment div.payment_box {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-top: 1px dashed #e5e7eb !important;
+    padding: 12px 0 0 0 !important;
+    margin-top: 10px !important;
+    color: #6c757d !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    box-shadow: none !important;
+}
+
+.woocommerce-checkout #payment div.payment_box::before,
+#payment div.payment_box::before,
+.woocommerce-checkout #payment div.payment_box::after,
+#payment div.payment_box::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Ikonok (radio jelölők a label-ben) */
+.wc_payment_method input:checked + label .bi-circle { display: none !important; }
+.wc_payment_method input:checked + label .bi-check-circle-fill { display: inline-block !important; color: var(--primary-color); }
+
+/* Barion / gateway logók méretezése */
+.payment_methods li img,
+.wc_payment_method label img {
+    max-height: 26px !important;
+    width: auto !important;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   MEGRENDELÉS GOMB – BTN-PLACE-ORDER
+   ========================================================================== */
+
+#place_order,
+.btn-place-order {
+    width: 100% !important;
+    height: 52px !important;
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+#place_order:hover,
+.btn-place-order:hover {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* Mobil optimalizálás – Fizetési lépés */
+@media (max-width: 575.98px) {
+    .woocommerce-checkout #step-3 .card {
+        padding: 16px !important;
+    }
+    #payment ul.payment_methods li.payment_method {
+        padding: 12px !important;
+    }
+    #place_order, .btn-place-order {
+        font-size: 15px !important;
+    }
+}
+
+
+/* ==========================================================================
+   GOMB DISABLED (LETILTOTT) ÁLLAPOT
+   ========================================================================== */
+
+/* A :disabled pszeudo-osztály és a .disabled osztály kezelése */
+.btn-primary:disabled,
+.btn-primary.disabled,
+.woocommerce-checkout #place_order:disabled {
+    background-color: #ffc48c !important; /* Halvány, pasztell narancs */
+    border-color: #ffc48c !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    cursor: not-allowed !important; /* Tiltó jelzés az egérnél */
+    
+    /* Letiltjuk a korábban megírt effekteket */
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 0.7;
+    
+    /* Megakadályozzuk, hogy a JavaScript érzékelje a kattintást */
+    pointer-events: none; 
+}
+
+/* Biztosítjuk, hogy ne legyen hover effekt, ha tiltva van */
+.btn-primary:disabled:hover {
+    background-color: #ffc48c !important;
+    transform: none !important;
+}
+
+
+.border-primary-subtle {
+    border-color: var(--primary-color) !important;
+}
+
+/* ==========================================================================
+   CHECKOUT – RENDELÉS ELLENŐRZÉSE (ex3d-review-order)
+   ========================================================================== */
+
+.ex3d-review-order {
+    font-size: 0.95rem;
+}
+
+/* Fejléc sor (csak desktop) */
+.ex3d-review-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px 8px 16px;
+    border-bottom: 2px solid #e9ecef;
+    margin-bottom: 4px;
+}
+
+.ex3d-review-header span,
+.ex3d-review-section-title span {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6c757d;
+    line-height: 1.2;
+}
+
+.ex3d-review-col-product { flex: 1; }
+.ex3d-review-col-total   { text-align: right; }
+
+/* Termék sorok */
+.ex3d-review-items {
+    margin-bottom: 4px;
+}
+
+.ex3d-review-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f3f5;
+    transition: background-color 0.1s ease;
+}
+
+.ex3d-review-item:last-child {
+    border-bottom: none;
+}
+
+.ex3d-review-item:hover {
+    background-color: #fafafa;
+}
+
+.ex3d-review-item-name {
+    flex: 1;
+    font-weight: 600;
+    color: var(--dark-color);
+    line-height: 1.4;
+}
+
+.ex3d-review-qty {
+    display: inline-block;
+    margin-left: 4px;
+    font-weight: 400;
+    color: #6c757d;
+    font-size: 0.88rem;
+}
+
+/* Egyedi termékadatok (pl. feltöltött kép, egyedi mezők) */
+.ex3d-review-item-data {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    color: #6c757d;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.ex3d-review-item-data dl,
+.ex3d-review-item-data .wc-item-meta {
+    margin: 0;
+    padding: 0;
+}
+
+.ex3d-review-item-data dl dt,
+.ex3d-review-item-data .wc-item-meta-label {
+    font-weight: 700;
+    display: inline;
+    margin-right: 4px;
+}
+
+.ex3d-review-item-data dl dd,
+.ex3d-review-item-data .wc-item-meta p {
+    display: inline;
+    margin: 0;
+}
+
+.ex3d-review-item-data dl dd::after,
+.ex3d-review-item-data .wc-item-meta p::after {
+    content: "";
+    display: block;
+}
+
+/* Kép előnézet az item datában */
+.ex3d-review-item-data img {
+    max-width: 64px;
+    max-height: 64px;
+    border-radius: 6px;
+    object-fit: cover;
+    margin-top: 4px;
+    border: 1px solid #e9ecef;
+}
+
+.ex3d-review-item-total {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--dark-color);
+    text-align: right;
+    min-width: 90px;
+    padding-top: 2px;
+}
+
+/* Mobil-only label */
+.ex3d-review-mobile-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #adb5bd;
+    margin-bottom: 2px;
+}
+
+/* Összesítő terület */
+.ex3d-review-totals {
+    border-top: 2px solid #e9ecef;
+    margin-top: 4px;
+    padding-top: 4px;
+}
+
+.ex3d-review-totals-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px dashed #e9ecef;
+    color: var(--dark-color);
+}
+
+.ex3d-review-totals-row:last-child {
+    border-bottom: none;
+}
+
+.ex3d-review-totals-row span:first-child {
+    font-weight: 600;
+}
+
+.ex3d-review-totals-row span:last-child {
+    font-weight: 600;
+    text-align: right;
+}
+
+.ex3d-review-section-title {
+    padding: 14px 16px 8px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.ex3d-review-section-title span {
+    display: inline-block;
+    margin: 0;
+}
+
+.ex3d-review-shipping-row .ex3d-review-shipping-value {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.ex3d-review-shipping-row .woocommerce-Price-amount {
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+/* Szállítás sor – WooCommerce wc_cart_totals_shipping_html() native output */
+.ex3d-review-order .woocommerce-shipping-totals,
+.ex3d-review-order tr.shipping {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px dashed #e9ecef;
+}
+
+.ex3d-review-order .woocommerce-shipping-totals th,
+.ex3d-review-order tr.shipping th {
+    font-weight: 600;
+    color: var(--dark-color);
+    white-space: nowrap;
+    border: none;
+    padding: 0;
+    background: none;
+}
+
+.ex3d-review-order .woocommerce-shipping-totals td,
+.ex3d-review-order tr.shipping td {
+    text-align: right;
+    border: none;
+    padding: 0;
+    background: none;
+}
+
+/* Végösszeg kiemelés */
+.ex3d-review-grand-total {
+    border-bottom: none !important;
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+    margin-top: 4px;
+}
+
+.ex3d-review-grand-total span:first-child {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.ex3d-review-grand-total span:last-child {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-color) !important;
+}
+
+.ex3d-review-grand-total .woocommerce-Price-amount {
+    color: var(--primary-color) !important;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+/* Kupon sor */
+.ex3d-review-coupon span:last-child {
+    color: #198754;
+}
+
+/* Tábla eltakarítás – a natív WC shipping html tábla sorokat flatteníti */
+.ex3d-review-order table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ex3d-review-order table th,
+.ex3d-review-order table td {
+    padding: 10px 16px;
+    border: none;
+    border-bottom: 1px dashed #e9ecef;
+    background: none !important;
+}
+
+.ex3d-review-order table th {
+    font-weight: 600;
+    color: var(--dark-color);
+    text-align: left;
+    width: 50%;
+}
+
+.ex3d-review-order table td {
+    text-align: right;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+/* Reszponzív – mobilon egymás alá */
+@media (max-width: 575.98px) {
+    .ex3d-review-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .ex3d-review-item-total {
+        text-align: left;
+        min-width: unset;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .ex3d-review-grand-total span:last-child,
+    .ex3d-review-grand-total .woocommerce-Price-amount {
+        font-size: 1.2rem;
+    }
+}
+
+/* ==========================================================================
+   FRONT PAGE - CATEGORY CARD COMPONENT
+   ========================================================================== */
+
+#categories .ex3d-category-grid {
+    margin-top: 0.5rem;
+}
+
+#categories .category-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    height: 100%;
+}
+
+#categories .category-card-link {
+    display: block;
+    position: relative;
+    color: #ffffff;
+    text-decoration: none;
+    height: 100%;
+}
+
+#categories .category-image-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+#categories .category-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.25s ease;
+}
+
+#categories .category-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 16px;
+    background: linear-gradient(transparent 0%, rgba(0, 0, 0, 0.68) 76%);
+    transition: opacity 0.25s ease;
+}
+
+#categories .category-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+#categories .category-count {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    white-space: nowrap;
+}
+
+#categories .category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+#categories .category-card:hover .category-image {
+    transform: scale(1.05);
+}
+
+#categories .category-card:hover .category-overlay {
+    opacity: 0.96;
+}
+
+#categories .category-card-link:focus-visible {
+    outline: 3px solid rgba(255, 122, 0, 0.45);
+    outline-offset: 2px;
+    border-radius: 16px;
+}
+
+@media (max-width: 575.98px) {
+    #categories .category-overlay {
+        padding: 12px;
+    }
+
+    #categories .category-title {
+        font-size: 0.95rem;
+    }
+
+    #categories .category-count {
+        font-size: 0.76rem;
+    }
+}
+
+/* ==========================================================================
+   SINGLE PRODUCT DESCRIPTION TYPOGRAPHY
+   ========================================================================== */
+
+/* Ár blokk a termékoldal jobb oszlopában */
+.product-price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.single-product .product-price-block .price,
+.single-product .product-price-block span.price {
+    font-size: 2.8rem !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    color: var(--primary-color) !important;
+    display: block !important;
+    margin-bottom: 0 !important;
+}
+
+.product-price-block .woocommerce-Price-amount {
+    color: var(--primary-color) !important;
+    font-weight: 800 !important;
+    font-size: 2em !important;
+}
+
+.single-product .product-price-block .woocommerce-Price-amount,
+.single-product .product-price-block span.price .woocommerce-Price-amount {
+    color: var(--primary-color) !important;
+    font-weight: 800 !important;
+}
+
+/* Akcióáras állapot: akciós ár */
+.single-product .product-price-block .price ins,
+.single-product .product-price-block span.price ins {
+    text-decoration: none !important;
+    color: var(--primary-color) !important;
+    font-weight: 800 !important;
+}
+
+/* Akcióáras állapot: eredeti ár áthúzva */
+.single-product .product-price-block .price del,
+.single-product .product-price-block span.price del {
+    font-size: 1.5rem !important;
+    font-weight: 400 !important;
+    color: #adb5bd !important;
+    opacity: 1 !important;
+}
+
+.single-product .product-price-block .price del .woocommerce-Price-amount,
+.single-product .product-price-block span.price del .woocommerce-Price-amount {
+    color: #adb5bd !important;
+    font-weight: 400 !important;
+}
+
+.product-description p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.product-description h3 {
+    letter-spacing: -0.01em;
+}
+
+.product-description hr {
+    border-color: #e9ecef;
+    opacity: 1;
+}
+
+.product-description ul,
+.product-description ol {
+    line-height: 1.7;
+}
+
+@media (max-width: 575.98px) {
+    .product-description {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+
+    .product-description .h3 {
+        font-size: 1.35rem;
+    }
+
+    .product-description .h5 {
+        font-size: 1.05rem;
+    }
+}

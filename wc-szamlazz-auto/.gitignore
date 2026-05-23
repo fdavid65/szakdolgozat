@@ -1,0 +1,10 @@
+.phpunit.cache/
+build/logs/
+
+# Számla Agent runtime artifacts — must not be versioned or submitted
+vendor/szamlazzhu/szamlaagent/logs/*
+!vendor/szamlazzhu/szamlaagent/logs/.gitkeep
+vendor/szamlazzhu/szamlaagent/xmls/*
+!vendor/szamlazzhu/szamlaagent/xmls/.gitkeep
+vendor/szamlazzhu/szamlaagent/pdf/*
+!vendor/szamlazzhu/szamlaagent/pdf/.gitkeep

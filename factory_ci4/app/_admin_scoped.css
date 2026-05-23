@@ -1,0 +1,342 @@
+:root {
+            --exa-page-bg: #1a2234;
+            --exa-surface-1: #121a2a;
+            --exa-surface-2: #0f1726;
+            --exa-sidebar-bg: #0f1726;
+            --exa-sidebar-border: rgba(255, 255, 255, 0.07);
+            --exa-sidebar-active-bg: rgba(73, 115, 235, 0.24);
+            --exa-sidebar-hover-bg: rgba(255, 255, 255, 0.05);
+            --exa-sidebar-group: rgba(255, 255, 255, 0.56);
+        }
+
+        body,
+        .page,
+        body.exa-admin .page-wrapper {
+            background-color: #1a2234 !important;
+            background-image: none !important;
+        }
+
+        body.exa-admin {
+            font-family: 'Inter', sans-serif;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .navbar-brand-text,
+        .page-title,
+        body.exa-admin .card-title {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        body.exa-admin .navbar-brand-text {
+            color: #ffffff !important;
+            font-weight: 700;
+        }
+
+        body.exa-admin .navbar-vertical {
+            background: var(--exa-sidebar-bg);
+            border-right: 1px solid var(--exa-sidebar-border);
+        }
+
+        body.exa-admin .navbar.navbar-expand-md.d-print-none {
+            background: var(--exa-surface-1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        body.exa-admin .page-header {
+            background: transparent;
+            border-bottom: 0;
+            padding-top: 0.85rem;
+            padding-bottom: 0.25rem;
+        }
+
+        body.exa-admin .page-header .container-xl {
+            background: transparent;
+        }
+
+        body.exa-admin .page-pretitle {
+            color: rgba(255, 255, 255, 0.52);
+        }
+
+        body.exa-admin .page-body {
+            background: transparent;
+            min-height: 100vh;
+        }
+
+        body.exa-admin .nav-section-title {
+            color: var(--exa-sidebar-group);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 1rem 0 0.45rem;
+            padding: 0 0.85rem;
+        }
+
+        body.exa-admin .sidebar-nav-group-header {
+            cursor: pointer;
+            color: var(--exa-sidebar-group);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 0.55rem 0.55rem 0.25rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            width: calc(100% - 1.1rem);
+            box-sizing: border-box;
+        }
+
+        .sidebar-nav-group-header:hover,
+        body.exa-admin .sidebar-nav-group-header:focus-visible {
+            background: var(--exa-sidebar-hover-bg);
+            color: rgba(255, 255, 255, 0.78);
+            outline: none;
+        }
+
+        body.exa-admin .sidebar-nav-group-header--active {
+            background: rgba(73, 115, 235, 0.14);
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        body.exa-admin .sidebar-nav-chevron {
+            font-size: 0.9rem;
+            opacity: 0.65;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        body.exa-admin .sidebar-nav-group-header[aria-expanded="true"] .sidebar-nav-chevron {
+            transform: rotate(180deg);
+        }
+
+        body.exa-admin .sidebar-nav-collapse .navbar-nav .nav-link {
+            margin-left: 0.35rem;
+            margin-right: 0.35rem;
+        }
+
+        body.exa-admin .sidebar-nav-collapse.collapse.collapsing {
+            transition: height 0.28s ease;
+        }
+
+        @media (min-width: 992px) {
+            body.exa-admin .sidebar #sidebar-nav-accordion .sidebar-nav-collapse.collapse {
+                display: block !important;
+                height: auto !important;
+                overflow: visible !important;
+                visibility: visible !important;
+            }
+
+            body.exa-admin .sidebar #sidebar-nav-accordion .sidebar-nav-collapse.collapsing {
+                display: block !important;
+                height: auto !important;
+                transition: none !important;
+            }
+
+            body.exa-admin .sidebar .sidebar-nav-group-header {
+                cursor: default;
+                pointer-events: none;
+            }
+
+            .sidebar .sidebar-nav-group-header:hover,
+            body.exa-admin .sidebar .sidebar-nav-group-header:focus-visible {
+                background: transparent;
+                color: var(--exa-sidebar-group);
+                outline: none;
+            }
+
+            .sidebar .sidebar-nav-group-header--active,
+            .sidebar .sidebar-nav-group-header--active:hover,
+            body.exa-admin .sidebar .sidebar-nav-group-header--active:focus-visible {
+                background: rgba(73, 115, 235, 0.14);
+                color: rgba(255, 255, 255, 0.82);
+            }
+        }
+
+        body.exa-admin .navbar-vertical .nav-link {
+            border-radius: 0.55rem;
+            margin: 0.14rem 0.55rem;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        body.exa-admin .navbar-vertical .nav-link:hover {
+            background: var(--exa-sidebar-hover-bg);
+            transform: translateX(2px);
+        }
+
+        body.exa-admin .navbar-vertical .nav-item.active > .nav-link {
+            background: var(--exa-sidebar-active-bg);
+            color: #fff;
+        }
+
+        body.exa-admin .card {
+            background: var(--exa-surface-2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: none;
+        }
+
+        .card-header,
+        body.exa-admin .card-footer {
+            background: rgba(255, 255, 255, 0.01);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        body.exa-admin .card.dashboard-base-card {
+            border-radius: 0.65rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        body.exa-admin .card-header.dashboard-card-header {
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            min-height: 2.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        body.exa-admin .dashboard-card-header-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            line-height: 1.25;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        body.exa-admin .dashboard-card-header-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.45rem;
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.88);
+            flex-shrink: 0;
+        }
+
+        body.exa-admin .card.dashboard-welcome-card {
+            background: linear-gradient(145deg, rgba(73, 115, 235, 0.14) 0%, var(--exa-surface-2) 55%);
+            border-color: rgba(73, 115, 235, 0.22);
+        }
+
+        body.exa-admin .dashboard-welcome-card .dashboard-welcome-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: rgba(255, 255, 255, 0.98);
+        }
+
+        body.exa-admin .language-toggle {
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--tblr-secondary);
+        }
+
+        body.exa-admin .language-toggle a {
+            color: inherit;
+            text-decoration: none;
+            opacity: 0.75;
+        }
+
+        body.exa-admin .language-toggle a.active {
+            color: var(--tblr-primary);
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        body.exa-admin .topbar-system-connections {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        body.exa-admin .topbar-system-item {
+            min-width: 220px;
+            padding: 0.35rem 0.55rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.65rem;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        body.exa-admin .topbar-system-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.1rem;
+            font-size: 0.74rem;
+            line-height: 1.2;
+        }
+
+        body.exa-admin .topbar-system-title {
+            color: rgba(255, 255, 255, 0.92);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        body.exa-admin .topbar-system-state {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.71rem;
+            white-space: nowrap;
+        }
+
+        body.exa-admin .topbar-system-meta {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.58);
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        body.exa-admin .topbar-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        body.exa-admin .topbar-main-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        body.exa-admin .btn {
+            border-radius: 0.65rem;
+            padding: 0.55rem 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        body.exa-admin .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        body.exa-admin .alert-danger {
+            font-family: 'Poppins', sans-serif;
+            border: 1px solid rgba(217, 45, 32, 0.45);
+        }
+
+        body.exa-admin .page-wrapper {
+            min-height: 100vh;
+        }
+
+        @media (max-width: 991.98px) {
+            body.exa-admin .nav-section-title {
+                margin-top: 0.75rem;
+            }
+
+            body.exa-admin .sidebar-nav-group-header {
+                margin-top: 0.45rem;
+            }
+        }

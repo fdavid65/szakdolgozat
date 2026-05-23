@@ -1,0 +1,28 @@
+{
+    "name": "sajat/wc-szamlazz-auto",
+    "description": "Egyedi WooCommerce Szamlazz.hu integracio, helyi forrasbol.",
+    "type": "wordpress-plugin",
+    "autoload": {
+        "psr-4": {
+            "WCSzamlazzAuto\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WCSzamlazzAuto\\Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "brain/monkey": "^2.6",
+        "mockery/mockery": "^1.6",
+        "phpunit/phpunit": "^11.0",
+        "yoast/phpunit-polyfills": "^3.0"
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:verbose": "phpunit --testdox",
+        "test:debug": "phpunit --debug",
+        "test:coverage": "phpunit --coverage-text",
+        "test:log": "phpunit --testdox --log-junit build/logs/junit.xml"
+    }
+}
